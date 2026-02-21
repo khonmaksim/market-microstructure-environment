@@ -1,0 +1,61 @@
+CONFIG = {
+    "engine": {
+        "terminal_time": 6000,
+        "tick_size": 0.01,
+        "lot_size": 0.001,
+        "true_value0": 100.0,
+        "damping_factor": 0.05,
+        "drift": 0,
+        "sigma": 0.03,
+        "jump_lambda": 0.03,
+        "jump_mean": 0.0,
+        "jump_std": 0.25,
+    },
+    "lob": {
+        "maker_fee": 0.0002,
+        "taker_fee": 0.0005,
+    },
+    "amm": {
+        "reserve_mult": 1000, 
+        "fee_rate": 0.0003,
+    },
+    "observation": {
+        "depth": 5,
+        "spread_ema_alpha": 0.02,
+        "vol_lambda": 0.94,
+        "rsi_period": 14,    
+        "max_inv_lots": 12000,
+        "max_z": 5,
+        "max_spread_mult": 6,
+        "vol_ref_alpha": 0.2,
+    },
+    "agents": {
+        "market_maker": {
+            "sigma": 0.014,
+            "gamma": 0.004,
+            "k": 24,
+            "base_qty": 0.06,
+            "max_inv": 15,
+            "quote_ttl_steps": 120,
+            "max_quotes_per_side": 120,
+            "max_distance_spreads": 8.0,
+        },
+        "market_taker": {
+            "lambda_rate": 0.9,
+            "mean": -1.2,
+            "sigma": 0.7,
+            "prob_amm": 0.15,
+        },
+        "insider": {
+            "spread_mult": 1,
+            "max_q_per_step": 0.3,
+            "passive_quote_ttl_steps": 20,
+            "max_passive_quotes_per_side": 6,
+            "max_passive_distance_spreads": 3.0,
+        },
+        "arbitrageur": {
+            "edge_threshold": 0.01,
+            "max_q_per_step": 0.5,
+        },
+    },
+}
